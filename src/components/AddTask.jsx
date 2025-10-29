@@ -1,7 +1,11 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
+import { TaskContext, TaskDispatchContext } from "../context/TaskContext";
+import { getNextId } from "../utils/getNextId";
 
-const AddTask = ({ onAdd }) => {
+const AddTask = () => {
   const [text, setText] = useState("");
+  const dispatch = useContext(TaskDispatchContext);
+  const tasks = useContext(TaskContext);
   return (
     <>
       <input
@@ -11,8 +15,12 @@ const AddTask = ({ onAdd }) => {
       />
       <button
         onClick={() => {
-          setText(" ");
-          onAdd(text);
+          setText("");
+          dispatch({
+            type: "added",
+            id: getNextId(tasks),
+            text,
+          });
         }}
       >
         + Add

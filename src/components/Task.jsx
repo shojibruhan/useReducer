@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
+import { TaskDispatchContext } from "../context/TaskContext";
 
-const Task = ({ task, onChangeTask, onDeleteTask }) => {
+const Task = ({ task }) => {
   const [isEditing, setIsEditting] = useState(false);
+  const dispatch = useContext(TaskDispatchContext);
 
   let taskContent;
   if (isEditing) {
@@ -10,9 +12,12 @@ const Task = ({ task, onChangeTask, onDeleteTask }) => {
         <input
           value={task.text}
           onChange={(e) =>
-            onChangeTask({
-              ...task,
-              text: e.target.value,
+            dispatch({
+              type: "changed",
+              task: {
+                ...task,
+                text: e.target.value,
+              },
             })
           }
         />
@@ -35,14 +40,26 @@ const Task = ({ task, onChangeTask, onDeleteTask }) => {
           type="checkbox"
           checked={task.done}
           onChange={(e) =>
-            onChangeTask({
-              ...task,
-              done: e.target.checked,
+            dispatch({
+              type: "changed",
+              task: {
+                ...task,
+                done: e.target.checked,
+              },
             })
           }
         />
         {taskContent}
-        <button onClick={() => onDeleteTask(task.id)}>Delete</button>
+        <button
+          onClick={() => {
+            dispatch({
+              type: "deleted",
+              id: task.id,
+            });
+          }}
+        >
+          Delete
+        </button>
       </label>
     </li>
   );

@@ -1,16 +1,14 @@
-import React from "react";
+import React, { useContext } from "react";
+import { TaskContext } from "../context/TaskContext";
 import Task from "./Task";
 
-const TaskList = ({ tasks, onChangeTask, onDeleteTask }) => {
+const TaskList = () => {
+  const tasks = useContext(TaskContext);
+
   return (
     <ul>
       {tasks.map((task) => (
-        <Task
-          key={task.id}
-          task={task}
-          onChangeTask={onChangeTask}
-          onDeleteTask={onDeleteTask}
-        />
+        <Task key={task.id} task={task} />
       ))}
     </ul>
   );
