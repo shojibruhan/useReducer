@@ -1,13 +1,21 @@
 import React, { useState } from "react";
 
-const Task = ({ task }) => {
+const Task = ({ task, onChangeTask, onDeleteTask }) => {
   const [isEditing, setIsEditting] = useState(false);
 
   let taskContent;
   if (isEditing) {
     taskContent = (
       <>
-        <input value={task.text} />
+        <input
+          value={task.text}
+          onChange={(e) =>
+            onChangeTask({
+              ...task,
+              text: e.target.value,
+            })
+          }
+        />
 
         <button onClick={() => setIsEditting(false)}>Save</button>
       </>
@@ -23,9 +31,18 @@ const Task = ({ task }) => {
   return (
     <li>
       <label htmlFor="">
-        <input type="checkbox" />
+        <input
+          type="checkbox"
+          checked={task.done}
+          onChange={(e) =>
+            onChangeTask({
+              ...task,
+              done: e.target.checked,
+            })
+          }
+        />
         {taskContent}
-        <button>Delete</button>
+        <button onClick={() => onDeleteTask(task.id)}>Delete</button>
       </label>
     </li>
   );
