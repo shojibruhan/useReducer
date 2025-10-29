@@ -1,0 +1,29 @@
+import Task from "./src/components/Task";
+
+# Add Task
+
+setTasks([
+      ...tasks,
+      {
+        id: getNextId(tasks),
+        text,
+        done: false,
+      },
+    ]);
+
+------------------------------------
+# Change Task
+
+const updateTask = tasks.map((t) => {
+    if (t.id === task.id) {
+      return task;
+    } else {
+      return t;
+    }
+  });
+  setTasks(updateTask);
+------------------------------------
+
+# Delete Task
+
+setTasks(tasks.filter((task) => task.id !== taskId));
